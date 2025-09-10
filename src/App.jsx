@@ -1,33 +1,55 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// import React from 'react';
+// import AiBox from './AiBox';
 
-function App() {
-  const [count, setCount] = useState(0)
+// const App = () => {
+//   const aiApis = [
+//     {
+//       name: 'OpenAI',
+//       url: 'http://localhost:5000/api/openai/generateOpenai', // Update with your backend API endpoint
+//     },
+//     {
+//       name: 'Gemini',
+//       url: 'http://localhost:5000/api/gemini/generate', // Example endpoint for Gemini API
+//     },
+//     {
+//       name: 'Profilecity',
+//       url: 'http://localhost:5000/api/profilecity/generate',
+//     },
+//     {
+//       name: 'Grok',
+//       url: 'http://localhost:5000/api/grok/generate',
+//     },
+//     {
+//       name: 'Cloud',
+//       url: 'http://localhost:5000/api/cloud/generate',
+//     },
+//   ];
 
+//   return (
+//     <div className="flex flex-wrap gap-6 justify-center p-6">
+//       {aiApis.map((api, index) => (
+//         <AiBox key={index} apiName={api.name} apiUrl={api.url} />
+//       ))}
+//     </div>
+//   );
+// };
+
+// export default App;
+
+
+import React from "react";
+import { BrowserRouter as Router } from "react-router-dom";
+import RoutesComponent from "./Routes";  // Import the RoutesComponent
+
+const App = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-       
+    <Router>
+      <div className="flex flex-wrap gap-6 justify-center p-6">
+        {/* Render routes from Routes.js */}
+        <RoutesComponent />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    </Router>
+  );
+};
 
-export default App
+export default App;
