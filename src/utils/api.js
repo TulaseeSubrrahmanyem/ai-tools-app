@@ -2,7 +2,7 @@ import axios from 'axios';
 // import { getExternalTriggerErrorComponent } from '../context/ErrorContext';
 
 //export const base_url = window.ENV.REACT_APP_API_BASE_URL;
-export const base_url ='http://localhost:8000'//'https://9c95-3-108-133-148.ngrok-free.app'//http://localhost:8000'//'http://192.168.1.4:8000'//'http://localhost:8000'//'http://10.0.2.2:8000'// ;
+export const base_url ='http://localhost:5000'//'https://9c95-3-108-133-148.ngrok-free.app'//http://localhost:8000'//'http://192.168.1.4:8000'//'http://localhost:8000'//'http://10.0.2.2:8000'// ;
 
 
 

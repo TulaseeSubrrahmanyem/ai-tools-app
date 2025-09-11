@@ -64,17 +64,29 @@
 // export default AiBox;
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
-const AiBox = ({ apiName, apiUrl }) => {
+const AiBox = ({ apiName,apiDescription }) => {
+  const navigate = useNavigate(); // Initialize the navigate function
+
+  const handleClick = () => {
+    navigate(`/ai/${apiName.toLowerCase()}`); // Navigate to the desired URL when the button is clicked
+  };
+
   return (
-    <div className="bg-white p-6 rounded-lg shadow-lg w-full sm:w-1/2 md:w-1/3 lg:w-1/5">
-      <h2 className="text-xl font-semibold text-center mb-4">{apiName}</h2>
-      <Link to={`/ai/${apiName.toLowerCase()}`} className="w-full bg-blue-500 text-white py-2 rounded-lg text-center block">
-        Use {apiName}
-      </Link>
+    <div className="flex flex-col border gap-4 bg-white rounded-[10px] shadow-lg p-4">
+      <h2 className="text-xl font-semibold text-center mb-2">{apiName}</h2>
+      <h3 className="text-l font-semibold text-center mb-4">{apiDescription}</h3>
+      <button
+        onClick={handleClick} // Button click handler
+        className="w-full bg-[#6D94C5] text-[#F5EFE6] rounded-4 text-center "
+        
+      >
+        Start
+      </button>
     </div>
   );
 };
 
 export default AiBox;
+

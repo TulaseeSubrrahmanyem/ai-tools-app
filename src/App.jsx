@@ -44,8 +44,7 @@ import RoutesComponent from "./Routes";  // Import the RoutesComponent
 const App = () => {
   return (
     <Router>
-      <div className="flex flex-wrap gap-6 justify-center p-6">
-        {/* Render routes from Routes.js */}
+      <div className="">
         <RoutesComponent />
       </div>
     </Router>
