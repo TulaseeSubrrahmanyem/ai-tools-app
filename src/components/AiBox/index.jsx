@@ -1,62 +1,30 @@
-// import React, { useState } from 'react';
 
-// const AiBox = ({ apiName, apiUrl }) => {
-//   const [prompt, setPrompt] = useState('');
-//   const [response, setResponse] = useState('');
-//   const [loading, setLoading] = useState(false);
+// import React from "react";
+// import { useNavigate } from "react-router-dom";
+// import Cookies from "js-cookie"; // 👈 check auth token
 
-//   const handlePromptChange = (e) => {
-//     setPrompt(e.target.value);
-//   };
+// const AiBox = ({ apiName, apiDescription }) => {
+//   const navigate = useNavigate();
 
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
-//     setLoading(true);
-
-//     try {
-//       const res = await fetch(apiUrl, {
-//         method: 'POST',
-//         headers: {
-//           'Content-Type': 'application/json',
-//         },
-//         body: JSON.stringify({ prompt }),
-//       });
-
-//       const data = await res.json();
-//       setResponse(data.message || 'No response from API');
-//     } catch (error) {
-//       console.error('Error:', error);
-//       setResponse('Something went wrong!');
-//     } finally {
-//       setLoading(false);
+//   const handleClick = () => {
+//     const token = Cookies.get("authToken"); // check login
+//     if (token) {
+//       navigate(`/ai/${apiName.toLowerCase()}`); // ✅ logged in → go to AI page
+//     } else {
+//       navigate("/login"); // ❌ not logged in → go to login
 //     }
 //   };
 
 //   return (
-//     <div className="bg-white p-6 rounded-lg shadow-lg w-full sm:w-1/2 md:w-1/3 lg:w-1/5">
-//       <h2 className="text-xl font-semibold text-center mb-4">{apiName}</h2>
-//       <form onSubmit={handleSubmit}>
-//         <textarea
-//           value={prompt}
-//           onChange={handlePromptChange}
-//           placeholder="Enter your prompt..."
-//           rows="5"
-//           className="w-full p-2 border border-gray-300 rounded-lg mb-4"
-//         />
-//         <button
-//           type="submit"
-//           disabled={loading}
-//           className="w-full bg-blue-500 text-white py-2 rounded-lg"
-//         >
-//           {loading ? 'Loading...' : 'Generate Response'}
-//         </button>
-//       </form>
-//       {response && (
-//         <div className="mt-4 p-4 bg-gray-100 rounded-lg">
-//           <h3 className="font-semibold text-lg">Response:</h3>
-//           <p>{response}</p>
-//         </div>
-//       )}
+//     <div className="flex flex-col border gap-4 bg-white rounded-[10px] shadow-lg p-4">
+//       <h2 className="text-xl font-semibold text-center mb-2">{apiName}</h2>
+//       <h3 className="text-l font-semibold text-center mb-4">{apiDescription}</h3>
+//       <button
+//         onClick={handleClick}
+//         className="w-full bg-[#6D94C5] text-[#F5EFE6] rounded text-center py-2 font-medium hover:bg-[#5579a6] transition"
+//       >
+//         Start
+//       </button>
 //     </div>
 //   );
 // };
@@ -65,22 +33,29 @@
 
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
 
-const AiBox = ({ apiName,apiDescription }) => {
-  const navigate = useNavigate(); // Initialize the navigate function
+const AiBox = ({ apiName, apiDescription, apiUrl }) => {
+  const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate(`/ai/${apiName.toLowerCase()}`); // Navigate to the desired URL when the button is clicked
+    const token = Cookies.get("authToken");
+    if (token) {
+      navigate(`/ai/${apiName.toLowerCase()}`);
+    } else {
+      navigate("/login");
+    }
   };
 
   return (
-    <div className="flex flex-col border gap-4 bg-white rounded-[10px] shadow-lg p-4">
-      <h2 className="text-xl font-semibold text-center mb-2">{apiName}</h2>
-      <h3 className="text-l font-semibold text-center mb-4">{apiDescription}</h3>
+    <div className="flex flex-col bg-gradient-to-br from-gray-900 to-gray-800 border border-gray-700 rounded-2xl shadow-xl p-6 hover:scale-105 hover:shadow-2xl transition transform duration-300">
+      <h2 className="text-2xl font-bold text-center mb-2 text-white">
+        {apiName}
+      </h2>
+      <p className="text-gray-400 text-center mb-6">{apiDescription}</p>
       <button
-        onClick={handleClick} // Button click handler
-        className="w-full bg-[#6D94C5] text-[#F5EFE6] rounded-4 text-center "
-        
+        onClick={handleClick}
+        className="mt-auto w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2 rounded-lg transition"
       >
         Start
       </button>
@@ -89,4 +64,3 @@ const AiBox = ({ apiName,apiDescription }) => {
 };
 
 export default AiBox;
-
